@@ -41,16 +41,19 @@ export default function LandingPage() {
 
             {/* Desktop Menu */}
             <div className="hidden md:flex gap-8">
-              {["Features", "Pricing", "About", "Contact"].map((item) => (
-                <motion.a
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  whileHover={{ textShadow: "0 0 8px rgba(0, 212, 255, 0.6)" }}
-                  className="text-gray-300 hover:text-cyan-400 transition-colors"
-                >
-                  {item}
-                </motion.a>
-              ))}
+              {["Features", "Pricing", "About", "Contact"].map((item) => {
+                const href = item === "Pricing" ? "/billing" : `#${item.toLowerCase()}`
+                return (
+                  <motion.a
+                    key={item}
+                    href={href}
+                    whileHover={{ textShadow: "0 0 8px rgba(0, 212, 255, 0.6)" }}
+                    className="text-gray-300 hover:text-cyan-400 transition-colors"
+                  >
+                    {item}
+                  </motion.a>
+                )
+              })}
             </div>
 
             {/* CTA Button */}
